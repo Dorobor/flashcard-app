@@ -4,12 +4,6 @@ Generate study flashcards from lecture notes with the Groq API in a simple stati
 
 The app is a static browser UI in [index.html](C:/Users/dorob/OneDrive/Desktop/Projects/NotesFlashCards/index.html) with its logic in [app.js](C:/Users/dorob/OneDrive/Desktop/Projects/NotesFlashCards/app.js) and styles in [styles.css](C:/Users/dorob/OneDrive/Desktop/Projects/NotesFlashCards/styles.css).
 
-## Setup
-
-Put your Groq key in [.env](C:/Users/dorob/OneDrive/Desktop/Projects/NotesFlashCards/.env) as `API=` or `API_KEY=`.
-
-Open [index.html](C:/Users/dorob/OneDrive/Desktop/Projects/NotesFlashCards/index.html) through a local web server so the page can load `.env` automatically.
-
 ## Usage
 
 Paste your lecture notes into the textarea and click `Make flashcards`.
