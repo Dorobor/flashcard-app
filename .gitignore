@@ -1,0 +1,4 @@
+.env
+__pycache__/
+flashcards.json
+flashcards.csv

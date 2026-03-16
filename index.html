@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotesFlashCards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <h1>Make Flashcards Fast</h1>
+      <p class="hero-copy">
+        Paste your notes, click one button, and review clean flashcards right in the browser.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls-panel">
+        <form id="flashcard-form" class="controls-form">
+          <label class="field field-compact">
+            <span>How many flashcards?</span>
+            <input id="count" name="count" type="number" min="3" max="30" value="12">
+          </label>
+
+          <label class="field">
+            <span>Lecture notes</span>
+            <textarea id="notes" name="notes" rows="14" placeholder="Paste your lecture notes here. Main ideas, definitions, examples, and formulas all work well." required></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="generate-button" type="submit">Make flashcards</button>
+            <button id="clear-button" type="button" class="ghost">Clear</button>
+          </div>
+        </form>
+
+        <div class="status-panel">
+          <p id="status-message" class="status idle">Loading app setup...</p>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Output</p>
+            <h2>Flashcards</h2>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state is-visible">
+          <p>Your flashcards will show up here after you generate them.</p>
+        </div>
+
+        <div id="flashcard-grid" class="flashcard-grid" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="flashcard-template">
+    <article class="flashcard">
+      <div class="flashcard-face flashcard-front">
+        <p class="card-label">Question</p>
+        <h3 class="card-question"></h3>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <p class="card-label">Answer</p>
+        <p class="card-answer"></p>
+        <div class="card-tags"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
